@@ -1,0 +1,124 @@
+/* Leaflet CSS — must be imported before any component uses the map
+   Omitting this causes completely blank map tiles (known silent bug) */
+@import 'leaflet/dist/leaflet.css';
+
+/* Import Google Fonts for multilingual support */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  html {
+    font-family: Inter, system-ui, sans-serif;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  /* High contrast for sunlight readability */
+  .high-contrast {
+    @apply contrast-125 brightness-110;
+  }
+
+  /* Hindi font support */
+  .font-hindi {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+
+  /* Kannada font support */
+  .font-kannada {
+    font-family: 'Noto Sans Kannada', sans-serif;
+  }
+}
+
+@layer components {
+  /* Farmer-friendly giant button component */
+  .btn-farmer {
+    @apply min-w-touch min-h-touch p-8 rounded-full bg-primary-500 text-white shadow-lg 
+           hover:scale-105 hover:shadow-xl active:scale-95 transition-all duration-200 
+           flex items-center justify-center text-2xl font-semibold border-2 border-transparent
+           focus:outline-none focus:ring-4 focus:ring-primary-300 focus:border-primary-600;
+  }
+
+  .btn-farmer-secondary {
+    @apply btn-farmer bg-white text-primary-600 border-primary-500 hover:bg-primary-50;
+  }
+
+  .btn-farmer-danger {
+    @apply btn-farmer bg-red-500 hover:bg-red-600 focus:ring-red-300;
+  }
+
+  /* Glassmorphic navbar */
+  .navbar-glass {
+    @apply backdrop-blur-md bg-white/30 border border-primary-500/20 shadow-lg;
+  }
+
+  /* Card with subtle glassmorphic effect */
+  .card-glass {
+    @apply backdrop-blur-sm bg-white/80 border border-gray-200/50 rounded-2xl shadow-lg;
+  }
+
+  /* Voice recording indicator */
+  .recording-pulse {
+    @apply animate-pulse-slow bg-red-500;
+  }
+
+  /* Offline indicator */
+  .offline-indicator {
+    @apply bg-yellow-500 text-yellow-900 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  /* Success toast */
+  .toast-success {
+    @apply bg-primary-500 text-white px-4 py-3 rounded-lg shadow-lg;
+  }
+
+  /* Error toast */
+  .toast-error {
+    @apply bg-red-500 text-white px-4 py-3 rounded-lg shadow-lg;
+  }
+
+  /* Large touch-friendly input */
+  .input-farmer {
+    @apply min-h-touch px-4 py-3 text-lg rounded-xl border-2 border-gray-300 
+           focus:border-primary-500 focus:ring-4 focus:ring-primary-200 
+           bg-white shadow-sm transition-all duration-200;
+  }
+
+  /* Icon with emoji fallback */
+  .icon-emoji {
+    @apply text-4xl leading-none select-none;
+  }
+}
+
+@layer utilities {
+  /* Accessibility utilities */
+  .sr-only-focusable:focus {
+    @apply not-sr-only;
+  }
+
+  /* Touch-friendly spacing */
+  .touch-spacing {
+    @apply space-y-4 md:space-y-6;
+  }
+
+  /* High contrast text for sunlight */
+  .text-sunlight {
+    @apply text-gray-900 font-semibold;
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.8);
+  }
+
+  /* Prevent text selection on buttons */
+  .no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+}
